@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>1COM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    .hidden { display: none; }
+    .container {
+      margin-top: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    img {
+      width: 300px;
+      height: auto;
+      margin: 10px;
+      border-radius: 8px;
+    }
+    #images {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="container">
+    <h2>Login to 1COM</h2>
+    <input type="text" id="username" placeholder="Username"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+    <button type="button" id="loginBtn">Login</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <!-- WELCOME PAGE -->
+  <div id="welcomePage" class="container hidden">
+    <h1>Welcome to 1COM</h1>
+    <button type="button" id="continueBtn">Continue</button>
+  </div>
+
+  <!-- SELECTION PAGE -->
+  <div id="selectionPage" class="container hidden">
+    <h2>Select Option</h2>
+    <button type="button" id="studentBtn">Room for Student</button>
+    <button type="button" id="familyBtn">Home for Family</button>
+  </div>
+
+  <!-- GALLERY PAGE -->
+  <div id="galleryPage" class="container hidden">
+    <h2>Available Options</h2>
+    <div id="images"></div>
+    <p>Click outside the images to continue</p>
+  </div>
+
+  <!-- THANK YOU PAGE -->
+  <div id="thankYouPage" class="container hidden">
+    <h1>Thank You!</h1>
+    <p>We appreciate your visit to 1COM.</p>
+  </div>
+
+<script>
+  // LOGIN FUNCTION
+  function login() {
+    const user = document.getElementById("username").value.trim();
+    const pass = document.getElementById("password").value;
+
+    if (!user || !pass) {
+      document.getElementById("error").innerText = "Please enter all fields.";
+      return;
+    }
+
+    if (user === "admin" && pass === "1234") {
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("welcomePage").classList.remove("hidden");
+      document.getElementById("error").innerText = "";
+    } else {
+      document.getElementById("error").innerText = "Invalid credentials!";
+    }
+  }
+
+  // WELCOME → SELECTION
+  function goToSelection() {
+    document.getElementById("welcomePage").classList.add("hidden");
+    document.getElementById("selectionPage").classList.remove("hidden");
+  }
+
+  // SHOW GALLERY
+  function showGallery(type) {
+    document.getElementById("selectionPage").classList.add("hidden");
+    document.getElementById("galleryPage").classList.remove("hidden");
+
+    const imagesDiv = document.getElementById("images");
+    imagesDiv.innerHTML = "";
+
+    let urls = type === "student"
+      ? [
+          "https://images.unsplash.com/photo-1505691938895-1758d7feb511?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1524758631624-e2822e304c36?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+        ]
+      : [
+          "https://images.unsplash.com/photo-1560185127-6ed189bf02f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+          "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+        ];
+
+    urls.forEach(url => {
+      const img = document.createElement("img");
+      img.src = url;
+      imagesDiv.appendChild(img);
+    });
+  }
+
+  // CLICK OUTSIDE IMAGES → THANK YOU PAGE
+  document.body.addEventListener("click", function(e) {
+    const gallery = document.getElementById("galleryPage");
+
+    if (!gallery.classList.contains("hidden")) {
+      if (!e.target.closest("#images") && !e.target.closest("button")) {
+        gallery.classList.add("hidden");
+        document.getElementById("thankYouPage").classList.remove("hidden");
+      }
+    }
+  });
+
+  // Event bindings
+  document.getElementById("loginBtn").addEventListener("click", login);
+  document.getElementById("continueBtn").addEventListener("click", goToSelection);
+  document.getElementById("studentBtn").addEventListener("click", () => showGallery("student"));
+  document.getElementById("familyBtn").addEventListener("click", () => showGallery("family"));
+</script>
+
+</body>
+</html>
